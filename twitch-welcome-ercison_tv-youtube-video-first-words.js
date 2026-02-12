@@ -1,6 +1,23 @@
 document.addEventListener("DOMContentLoaded", () => {
   try {
     const params = new URLSearchParams(window.location.search);
+    const client = new StreamerbotClient({
+      host: params.get("host") || "127.0.0.1",
+      port: parseInt(params.get("port") || 8080, 10),
+      endpoint: params.get("endpoint") || "/",
+      password: params.get("password") || "",
+      autoReconnect: true,
+      immediate: true,
+      onConnect: () => {
+        console.log("Streamer.bot verbunden!");
+      },
+      onDisconnect: () => {
+        console.warn("Streamer.bot getrennt - versuche Reconnect...");
+      },
+      onError: () => {
+        console.error("Streamer.bot Verbindungsfehler!");
+      },
+    });
 
     let autoplay = true;
     let muted = false;
